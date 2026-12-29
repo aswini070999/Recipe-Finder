@@ -64,6 +64,10 @@ API endpoints:
 
 The application is designed to work across desktop, tablet, and mobile devices.
 
+## 🌐 Live Demo
+
+https://aswini-recipe-finder.vercel.app/
+
 ## 👩‍💻 Developer
 
 **Aswini B**
