@@ -14,7 +14,7 @@ function Home() {
         fetch('https://www.themealdb.com/api/json/v1/1/categories.php')
             .then((response) => response.json())
             .then((data) => {
-                setCategories(data.categories.slice(0, 6) || []);
+                setCategories(data.categories?.slice(0, 6) || []);
             })
             .catch((error) => {
                 console.log('Error fetching categories:', error);
@@ -63,23 +63,23 @@ function Home() {
 
             </section>
 
-            {/* Explore Categories Section */}
+            {/* Explore Recipes Section */}
 
             <section className="px-8 py-16 bg-white">
 
                 <h2 className="text-3xl md:text-4xl font-extrabold text-green-800 text-center">
-                    Explore Categories
+                    Explore Recipes
                 </h2>
 
                 <div className="w-20 h-1 bg-green-600 rounded-full mx-auto mt-3"></div>
 
                 <p className="text-gray-600 text-center mt-5">
-                    Discover delicious dishes from different food categories.
+                    Discover delicious dishes from different food Recipes.
                 </p>
 
                 {loading ? (
                     <p className="text-center mt-10 text-gray-600">
-                        Loading Categories...
+                        Loading Recipes...
                     </p>
                 ) : (
 
@@ -113,14 +113,14 @@ function Home() {
                     </div>
                 )}
 
-                {/* View All Categories */}
+                {/* View All Recipes */}
                 <div className="text-center mt-10">
 
                     <Link
-                        to="/categories"
+                        to="/recipes"
                         className="inline-flex items-center gap-3 text-green-800 font-bold text-lg hover:text-green-600 transition"
                     >
-                        View All Categories
+                        View All Recipes
                         <span className="text-3xl">→</span>
                     </Link>
 

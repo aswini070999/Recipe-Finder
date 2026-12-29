@@ -69,7 +69,7 @@ function CategoryRecipes() {
                 <div className="relative z-10 flex flex-col items-center justify-center text-center h-full text-white px-4">
 
                     <h1 className="text-3xl md:text-4xl font-bold">
-                        A World of Flavours
+                        {category} Dishes
                     </h1>
 
                     <p className="mt-3 text-base md:text-lg">
@@ -106,7 +106,8 @@ function CategoryRecipes() {
                         <Link
                             to={`/recipes/${category}/${recipe.idMeal}`}
                             key={recipe.idMeal}
-                            className="bg-[#E2EEDC] text-[#25432B] w-full max-w-[260px] rounded-xl shadow-md p-4 text-center hover:bg-[#D4E5CD] hover:shadow-lg transition duration-300"                        >
+                            className="bg-[#E2EEDC] text-[#25432B] w-full max-w-[260px] rounded-xl shadow-md p-4 text-center hover:bg-[#D4E5CD] hover:shadow-lg transition duration-300"
+                        >
 
                             <img
                                 src={recipe.strMealThumb}

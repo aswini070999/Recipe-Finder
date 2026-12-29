@@ -8,18 +8,26 @@ function RecipeDetails() {
     const [recipe, setRecipe] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
-
     useEffect(() => {
 
         const controller = new AbortController();
+
+        setLoading(true);
+        setError('');
 
         fetch(
             `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`,
             { signal: controller.signal }
         )
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to fetch recipe');
+                }
+
+                return response.json();
+            })
             .then(data => {
-                console.log(data)
+                console.log(data);
                 setRecipe(data.meals ? data.meals[0] : null);
             })
             .catch(error => {
@@ -98,13 +106,17 @@ function RecipeDetails() {
 
                     <div className="flex justify-center gap-2 sm:gap-3 flex-wrap">
 
-                        <span className="bg-[#DCEBD3] text-green-800 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold">
-                            {recipe.strCategory}
-                        </span>
+                        {recipe.strCategory?.trim() && (
+                            <span className="bg-[#DCEBD3] text-green-800 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold">
+                                {recipe.strCategory}
+                            </span>
+                        )}
 
-                        <span className="bg-[#DCEBD3] text-green-800 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold">
-                            {recipe.strArea}
-                        </span>
+                        {recipe.strArea?.trim() && (
+                            <span className="bg-[#DCEBD3] text-green-800 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold">
+                                {recipe.strArea}
+                            </span>
+                        )}
 
                     </div>
 

@@ -125,7 +125,7 @@ function Navbar() {
 
                         {/* Recipes */}
                         <Link
-                            to="/categories"
+                            to="/recipes"
                             className="flex items-center gap-1 text-gray-800 hover:text-green-700 transition duration-300"
                         >
                             <img src={recipeLogo} alt="Recipes" className="w-5 h-5 object-contain" />
@@ -220,7 +220,7 @@ function Navbar() {
                         </Link>
 
                         <Link
-                            to="/categories"
+                            to="/recipes"
                             onClick={() => setIsMobileMenuOpen(false)}
                             className="flex items-center gap-2 text-gray-800 hover:text-green-700"
                         >

@@ -43,11 +43,12 @@ function Category() {
                 <div className="relative z-10 flex flex-col items-center justify-center text-center h-full text-white px-4">
 
                     <h1 className="text-3xl md:text-4xl font-bold">
-                        Explore Recipe Categories
+                        Discover Delicious Dishes
                     </h1>
 
                     <p className="mt-3 text-base md:text-lg">
-                        Discover delicious recipes from different food categories.
+                        Explore a collection of handpicked recipes
+                        and find something delicious to cook today.
                     </p>
 
                 </div>
@@ -61,7 +62,7 @@ function Category() {
                     <div className="w-14 h-14 border-4 border-green-200 border-t-green-700 rounded-full animate-spin"></div>
 
                     <p className="text-green-700 text-lg font-semibold mt-5">
-                        Preparing Delicious Categories...
+                        Preparing Delicious Recipes...
                     </p>
 
                     <p className="text-gray-500 mt-2">
@@ -90,10 +91,10 @@ function Category() {
                             <h3 className="text-xl font-bold text-green-800 mt-3">
                                 {category.strCategory}
                             </h3>
-                            
+
                             {/* View Recipe Button */}
                             <span className="inline-block mt-4 w-full bg-gradient-to-r from-green-700 to-green-600 text-white px-5 py-2.5 rounded-full font-semibold shadow-md hover:from-green-800 hover:to-green-700 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer">
-                                View Recipe <span className="ml-1">→</span>
+                                View Dishes <span className="ml-1">→</span>
                             </span>
 
                         </Link>
